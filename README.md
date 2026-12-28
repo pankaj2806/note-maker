@@ -33,6 +33,65 @@ You can also serve it locally if you prefer a URL:
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
+### Your first note
+
+Click **+ New** (or press `Alt+N`) and paste this sample to see most features at once. Save it as e.g. `Welcome.md` by renaming the file in the toolbar.
+
+`````markdown
+---
+title: Welcome to Note Maker
+tags: [welcome, how-to]
+---
+
+# Welcome to Note Maker
+
+Notes are plain markdown files. This block at the top is *front matter*:
+`title` sets the name shown in the sidebar and `tags` become tag chips.
+You can also tag inline anywhere in the text, like #ideas or #work/project-x.
+
+## Things to try
+
+- [x] Create a note
+- [ ] Click this checkbox in the preview (it ticks the box in the file)
+- [ ] Search for a word with `Cmd/Ctrl+K`
+- [ ] Switch between Edit, Split and View with `Cmd/Ctrl+E`
+
+## Formatting
+
+**Bold**, *italic*, ~~strikethrough~~, `inline code`, and [links](https://example.com).
+
+> Quotes look like this.
+
+```js
+// fenced code blocks keep their formatting
+console.log("hello");
+```
+
+| Shortcut | Action |
+| --- | --- |
+| Alt+N | New note |
+| Cmd/Ctrl+S | Save now |
+
+## Linking and images
+
+Link to another note by its title: [[Another note]]. Click it to open it,
+or to create it if it does not exist yet.
+
+Paste an image straight into the editor and it is stored in `attachments/`:
+
+![](@attachment/example.png)
+`````
+
+How the pieces map to the UI:
+
+| In the file | What you get |
+| --- | --- |
+| `title:` in the front matter | The note's name in the list (falls back to the first `# heading`, then the file name) |
+| `tags: [a, b]` or `#tag` in the text | Tag chips in the sidebar; click one to filter |
+| `- [ ]` / `- [x]` | Clickable checkboxes in the preview |
+| `[[Note title]]` | A link to another note (red if it does not exist yet) |
+| `@attachment/name.png` | An image loaded from the `attachments/` folder |
+
 ### Browser support
 
 Note Maker uses the [File System Access API](https://developer.mozilla.org/docs/Web/API/File_System_Access_API) to read and write your folder directly. That is available in Chromium-based browsers (Chrome, Edge, Brave, Arc, Opera). Firefox and Safari do not support it, so the app will not work there.
