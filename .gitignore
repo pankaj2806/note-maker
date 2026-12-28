@@ -5,3 +5,4 @@ node_modules/
 .idea/
 # local test notes
 /notes-test/
+dist/

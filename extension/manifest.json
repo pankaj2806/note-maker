@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Note Maker",
+  "version": "1.0.0",
+  "description": "Private markdown notes stored as plain files in a folder you choose. Editor with Vim keys, live preview, tags and search.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Open Note Maker",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

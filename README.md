@@ -45,6 +45,10 @@ Your notes never go to the server. GitHub Pages only serves the app's files; eve
 
 To host your own copy, fork the repo and turn on GitHub Pages (*Settings, Pages, Deploy from a branch, `main`, `/ (root)`*). The service worker only runs over `https://` or `http://localhost`, not when you open `index.html` straight from disk. Both ways of running work, the disk version just does not install.
 
+### Chrome extension
+
+The same app is also packaged as a Chrome extension: click its toolbar icon to open Note Maker in a tab. Build the package with `./scripts/build-extension.sh` (output in `dist/`). Publishing steps are in [store/PUBLISHING.md](store/PUBLISHING.md) and the store text is in [store/LISTING.md](store/LISTING.md).
+
 ### Your first note
 
 Click **+ New** (or press `Alt+N`) and paste this sample to see most features at once. Save it as e.g. `Welcome.md` by renaming the file in the toolbar.
@@ -151,8 +155,11 @@ Everything happens locally in your browser. The app makes no network requests, h
 ```
 index.html        page skeleton: markup plus <link>/<script> tags
 manifest.webmanifest   PWA metadata: name, colours, icons
+extension/        Chrome extension wrapper (manifest.json, background.js)
+scripts/          build-extension.sh builds the Web Store zip into dist/
+store/            Web Store listing text and publishing guide
 sw.js             service worker: offline cache (bump CACHE_VERSION when files change)
-icons/            app icon (SVG source plus 192 and 512 px PNGs)
+icons/            app icon (SVG source plus PNGs: 16, 48, 128, 192, 512)
 css/
   base.css        theme variables, reset, buttons
   sidebar.css     folder header, search, tags, note list
@@ -181,4 +188,4 @@ There is intentionally nothing to install or build, and no module bundler. The s
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). See also the [privacy policy](PRIVACY.md).
