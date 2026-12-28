@@ -78,10 +78,31 @@ Everything happens locally in your browser. The app makes no network requests, h
 ## Project layout
 
 ```
-index.html   the entire app: HTML, CSS and JavaScript
+index.html        page skeleton: markup plus <link>/<script> tags
+css/
+  base.css        theme variables, reset, buttons
+  sidebar.css     folder header, search, tags, note list
+  toolbar.css     file name, word count, status, view-mode buttons
+  layout.css      main column and the Edit / Split / View panes
+  editor.css      textarea, syntax colours, Vim status bar
+  welcome.css     empty state
+  markdown.css    rendered preview
+js/               classic scripts that share globals; load order matters
+  state.js        $ helper, app state, IndexedDB storage for the folder handle
+  notes.js        title/tag helpers, folder scanning, (re)loading notes
+  folder.js       choosing and re-opening the notes folder
+  sidebar.js      note list and tag chips
+  editor.js       showing the editor, selecting a note, view modes
+  highlight.js    markdown syntax highlighting behind the textarea
+  editing.js      autosave, list continuation, image paste
+  files.js        create, rename, delete (to .trash)
+  markdown.js     markdown to HTML renderer
+  preview.js      preview pane, images, wiki links, task checkboxes
+  vim.js          Vim key bindings
+  app.js          theme, global shortcuts, re-sync on focus, startup
 ```
 
-There is intentionally nothing to install or build. To hack on it, edit `index.html` and reload.
+There is intentionally nothing to install or build, and no module bundler. The scripts are plain `<script>` tags (not ES modules) so the app still works when opened straight from disk via `file://`. To hack on it, edit the files and reload.
 
 ## License
 

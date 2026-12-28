@@ -1,0 +1,10 @@
+/* Welcome / empty state. */
+
+#welcome { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: var(--muted); text-align: center; padding: 24px; }
+#welcome h1 { color: var(--fg); margin: 0; font-size: 28px; }
+#welcome p { margin: 0; max-width: 460px; }
+#welcome .row { display: flex; gap: 8px; }
+
+#welcome { background: radial-gradient(900px 500px at 50% 35%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%); }
+#welcome h1 { font-size: 44px; letter-spacing: -1px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+#welcome button { padding: 9px 20px; font-size: 15px; border-radius: 10px; }

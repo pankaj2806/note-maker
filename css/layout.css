@@ -1,0 +1,10 @@
+/* Main column layout: editor / preview panes and the three view modes. */
+
+#main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+#panes { flex: 1; display: flex; min-height: 0; }
+
+#preview { flex: 1; min-width: 0; overflow: auto; padding: 20px 32px; border-left: 1px solid var(--border); background: var(--bg); }
+#panes.edit #preview, #panes.view #edwrap { display: none; }
+#panes.edit #editor, #panes.view #preview { border: 0; }
+#panes.view #preview { padding: 28px 40px; }

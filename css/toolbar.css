@@ -1,0 +1,17 @@
+/* Toolbar above the editor: file name, word count, status and view-mode buttons. */
+
+#toolbar { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+#fname { flex: 1; min-width: 80px; border: 1px solid transparent; background: transparent; padding: 4px 8px; border-radius: 6px; font-weight: 600; font-size: 15px; }
+#fname:hover, #fname:focus { border-color: var(--border); outline: none; background: var(--bg); }
+#status { color: var(--muted); font-size: 12px; min-width: 70px; text-align: right; }
+.seg { display: flex; }
+.seg button { border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 6px 0 0 6px; margin: 0; }
+.seg button:last-child { border-radius: 0 6px 6px 0; }
+
+.seg button { border-radius: 0; } .seg button:first-child { border-radius: 8px 0 0 8px; } .seg button:last-child { border-radius: 0 8px 8px 0; }
+
+#toolbar { padding: 10px 16px; box-shadow: 0 1px 0 var(--border), 0 6px 14px -12px rgba(16,24,40,.35); z-index: 1; }
+#fname { font-size: 17px; letter-spacing: .1px; }
+#wc { color: var(--muted); font-size: 12px; white-space: nowrap; }
+#status { transition: color .2s; }
