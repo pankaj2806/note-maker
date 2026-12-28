@@ -33,6 +33,18 @@ You can also serve it locally if you prefer a URL:
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
+### Install as an app (PWA)
+
+Note Maker is a Progressive Web App, so you can install it and use it in its own window, with its own icon, even offline.
+
+1. Open the hosted copy: **https://pankaj2806.github.io/note-maker/**
+2. Click the **Install** icon at the right end of Chrome's address bar (or menu, then *Cast, save and share*, then *Install page as app*).
+3. Launch it from your dock, Launchpad or Start menu. Choose your notes folder on first run.
+
+Your notes never go to the server. GitHub Pages only serves the app's files; everything else stays on your machine. Updates arrive automatically: after you push a change, the installed app picks it up the next time it is launched (it may take one extra relaunch).
+
+To host your own copy, fork the repo and turn on GitHub Pages (*Settings, Pages, Deploy from a branch, `main`, `/ (root)`*). The service worker only runs over `https://` or `http://localhost`, not when you open `index.html` straight from disk. Both ways of running work, the disk version just does not install.
+
 ### Your first note
 
 Click **+ New** (or press `Alt+N`) and paste this sample to see most features at once. Save it as e.g. `Welcome.md` by renaming the file in the toolbar.
@@ -138,6 +150,9 @@ Everything happens locally in your browser. The app makes no network requests, h
 
 ```
 index.html        page skeleton: markup plus <link>/<script> tags
+manifest.webmanifest   PWA metadata: name, colours, icons
+sw.js             service worker: offline cache (bump CACHE_VERSION when files change)
+icons/            app icon (SVG source plus 192 and 512 px PNGs)
 css/
   base.css        theme variables, reset, buttons
   sidebar.css     folder header, search, tags, note list
@@ -159,6 +174,7 @@ js/               classic scripts that share globals; load order matters
   preview.js      preview pane, images, wiki links, task checkboxes
   vim.js          Vim key bindings
   app.js          theme, global shortcuts, re-sync on focus, startup
+  pwa.js          registers the service worker
 ```
 
 There is intentionally nothing to install or build, and no module bundler. The scripts are plain `<script>` tags (not ES modules) so the app still works when opened straight from disk via `file://`. To hack on it, edit the files and reload.

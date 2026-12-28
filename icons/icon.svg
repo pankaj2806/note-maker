@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b8cff"/>
+      <stop offset="1" stop-color="#8a5cf6"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#g)"/>
+  <!-- page -->
+  <rect x="146" y="116" width="220" height="280" rx="26" fill="#fff"/>
+  <!-- text lines -->
+  <rect x="178" y="170" width="120" height="16" rx="8" fill="#5b8cff"/>
+  <rect x="178" y="214" width="156" height="14" rx="7" fill="#c9d4f5"/>
+  <rect x="178" y="250" width="156" height="14" rx="7" fill="#c9d4f5"/>
+  <rect x="178" y="286" width="96" height="14" rx="7" fill="#c9d4f5"/>
+  <!-- pencil -->
+  <g transform="rotate(35 330 330)">
+    <rect x="316" y="262" width="36" height="116" rx="8" fill="#ffcf5c"/>
+    <polygon points="316,378 352,378 334,414" fill="#f4d6b0"/>
+    <polygon points="327,400 341,400 334,414" fill="#33384a"/>
+    <rect x="316" y="262" width="36" height="22" rx="8" fill="#ff7a8a"/>
+  </g>
+</svg>
