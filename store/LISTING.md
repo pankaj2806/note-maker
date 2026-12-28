@@ -8,7 +8,7 @@ Note Maker
 ## Summary (max 132 characters)
 Private markdown notes saved as plain files in a folder you choose. Vim keys, live preview, tags, search. No account, no cloud.
 
-(122 characters)
+(127 characters)
 
 ## Category
 Productivity
